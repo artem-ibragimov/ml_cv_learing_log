@@ -78,4 +78,22 @@ model = Net()
 
 nn_prediction = model.forward(torch.FloatTensor(X_test))
 
-print(nn_prediction.tolist())
+X = torch.randn((3, 2))
+y = torch.FloatTensor([[0], [1], [0]])
+criterion = torch.nn.BCELoss()
+
+print("X", X)
+net = Net()
+optimizer = torch.optim.SGD(net.parameters(), lr=1e-3)
+
+print("net.fc1.weight", net.fc1.weight)
+print("net.fc1.bias", net.fc1.bias)
+y_pred = net(X)
+loss = criterion(y_pred, y)
+loss.backward()
+optimizer.step()
+optimizer.zero_grad()
+
+print("loss.backward")
+print("net.fc1.weight", net.fc1.weight)
+print("net.fc1.bias", net.fc1.bias)
